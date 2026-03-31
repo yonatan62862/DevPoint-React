@@ -1,0 +1,14 @@
+RewriteEngine On
+RewriteBase /
+DirectoryIndex index.html
+
+# Proxy /api/* to Node backend (must come BEFORE the SPA fallback)
+RewriteCond %{REQUEST_URI} ^/api/
+RewriteRule ^api/(.*)$ http://127.0.0.1:3001/api/$1 [P,L]
+
+# SPA fallback: only for non-files, non-dirs (unchanged)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ /index.html [L]
+
+Options -Indexes
